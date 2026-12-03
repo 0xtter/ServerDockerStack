@@ -456,3 +456,28 @@ services:
       traefik.http.routers.backrest-router.tls: true
       traefik.http.services.backrest-service.loadbalancer.server.port: 9898
       traefik.http.services.backrest-service.loadbalancer.server.scheme: http
+
+  litellm:
+    image: ghcr.io/berriai/litellm:latest
+    container_name: litellm
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/litellm
+      STORE_MODEL_IN_DB: "True"
+    networks:
+      - internet
+      - postgres
+      - reverse_proxy
+    labels:
+      traefik.enable: true
+      traefik.docker.network: reverse_proxy
+
+      # Rule for port 4000 (litellm)
+      traefik.http.routers.litellm-router.rule: Host(`litellm.${TRAEFIK_DOMAIN_NAME}`)
+      traefik.http.routers.litellm-router.entrypoints: websecure
+      traefik.http.routers.litellm-router.service: litellm-service
+      traefik.http.routers.litellm-router.tls: true
+      traefik.http.services.litellm-service.loadbalancer.server.port: 4000
+      traefik.http.services.litellm-service.loadbalancer.server.scheme: http
