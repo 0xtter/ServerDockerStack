@@ -188,3 +188,10 @@
         container: nextcloud
         description: File sharing and storing service
         target: _blank
+
+    - Litellm:
+        icon: litellm.svg
+        href: https://litellm.{{HOMEPAGE_VAR_BASE_DOMAIN_NAME}}
+        container: litellm
+        description: LLM proxy and management
+        target: _blank
