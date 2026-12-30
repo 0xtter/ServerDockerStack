@@ -97,13 +97,7 @@ services:
       - /dev/disk:/dev/disk:ro
     devices:
       - /dev/kmsg
-    ports:
-      - "8080:8080"
     restart: unless-stopped
-    depends_on:
-      - loki
-      - prometheus
-      - alloy
     command:
       - --housekeeping_interval=30s
       - --max_housekeeping_interval=35s
@@ -154,7 +148,7 @@ services:
     environment:
       - PUID=${VSCODE_UID}
       - PGID=${VSCODE_GID}
-      - TZ=Europe/Paris
+      - TZ=${GENERAL_TIMEZONE}
       - PASSWORD=${VSCODE_PASSWORD} #optional
       - SUDO_PASSWORD=${VSCODE_SUDO_PASSWORD} #optional
       - PROXY_DOMAIN=https://vscode.${TRAEFIK_DOMAIN_NAME} #optional

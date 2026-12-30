@@ -25,6 +25,7 @@ services:
     volumes:
       - ${GENERAL_BASE_DOCKER_CONFIG_PATH}/qbittorrent:/config
       - ${GENERAL_BASE_DOCKER_DATA_PATH}/qbittorrent/downloads:/downloads
+      - ${GENERAL_BASE_DOCKER_STATIC_CONFIG_PATH}/qbittorrent/wait-vpn.sh:/custom-cont-init.d/wait-vpn.sh:ro # Waits for the VPN before starting
     network_mode: container:vpn
 
   plex:
@@ -149,7 +150,7 @@ services:
       - PGID=${USER_GID}
       - TZ=${GENERAL_TIMEZONE}
     volumes:
-      - ${GENERAL_BASE_DOCKER_DATA_PATH}/sonarr/config:/config
+      - ${GENERAL_BASE_DOCKER_DATA_PATH}/bazarr/config:/config
       - ${GENERAL_BASE_DOCKER_MEDIA_PATH}/videos/series:/series
       - ${GENERAL_BASE_DOCKER_MEDIA_PATH}/videos/movies:/movies
     network_mode: container:vpn

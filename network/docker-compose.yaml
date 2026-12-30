@@ -232,14 +232,6 @@ services:
       traefik.http.services.bazarr-service.loadbalancer.server.port: 6767
       traefik.http.services.bazarr-service.loadbalancer.server.scheme: http
 
-      # Rule for Glance
-      traefik.http.routers.glance-router.rule: Host(`glance.${TRAEFIK_DOMAIN_NAME}`)
-      traefik.http.routers.glance-router.entrypoints: websecure
-      traefik.http.routers.glance-router.service: glance-service
-      traefik.http.routers.glance-router.tls: true
-      traefik.http.services.glance-service.loadbalancer.server.port: 8080
-      traefik.http.services.glance-service.loadbalancer.server.scheme: http
-
       # Rule for port 1200 (rsshub)
       traefik.http.routers.rsshub-router.rule: Host(`rsshub.${TRAEFIK_DOMAIN_NAME}`)
       traefik.http.routers.rsshub-router.entrypoints: websecure

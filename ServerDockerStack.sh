@@ -32,10 +32,12 @@ run_compose() {
     local folder="$1"
     if [[ -f "$folder/docker-compose.yaml" ]]; then
         echo "Running docker compose $ACTION in $folder"
+        # Relative paths in the env file resolve from the repo root; -p keeps each stack's own project name
+        local compose=(docker compose -p "$(basename "$folder")" --project-directory "$PROJECT_DIR" --env-file "$ENV_FILE" -f "$folder/docker-compose.yaml")
         if [[ "$ACTION" == "up" ]]; then
-            docker compose --env-file "$ENV_FILE" -f "$folder/docker-compose.yaml" up -d
+            "${compose[@]}" up -d
         else
-            docker compose --env-file "$ENV_FILE" -f "$folder/docker-compose.yaml" down
+            "${compose[@]}" down
         fi
     else
         echo "No docker-compose.yaml in $folder, skipping."

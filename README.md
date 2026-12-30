@@ -36,21 +36,24 @@ chmod +x ServerDockerStack.sh
 Other option is to manually run start the stacks (**network first and required**):
 
 ```bash
-docker compose -f network/docker-compose.yaml --env-file .env up -d
+docker compose -p network --project-directory . -f network/docker-compose.yaml --env-file .env up -d
 ```
 
 And then, chose the compose you also want to run:
 
 ```bash
-docker compose -f other/docker-compose.yaml --env-file .env up -d
-docker compose -f monitoring/docker-compose.yaml --env-file .env up -d
-docker compose -f media/docker-compose.yaml --env-file .env up -d
+docker compose -p other --project-directory . -f other/docker-compose.yaml --env-file .env up -d
+docker compose -p monitoring --project-directory . -f monitoring/docker-compose.yaml --env-file .env up -d
+docker compose -p media --project-directory . -f media/docker-compose.yaml --env-file .env up -d
 ```
+
+> [!NOTE]
+> `--project-directory .` makes the relative paths of the env file (`./data`, `./static_config`...) resolve from the repo root instead of each stack folder.
 
 Or run it all! :
 
 ```bash
-find . -name "docker-compose.yaml" -exec docker compose -f {} --env-file .env up -d \;
+for s in network other media monitoring; do docker compose -p $s --project-directory . -f $s/docker-compose.yaml --env-file .env up -d; done
 ```
 
 ---
