@@ -58,6 +58,30 @@ for s in network other media monitoring; do docker compose -p $s --project-direc
 
 ---
 
+## ❄️ NixOS (flake)
+
+The repo is a flake exposing a NixOS module that creates the systemd service, the stack user and enables Docker.
+
+```nix
+# flake.nix
+inputs.ServerDockerStack.url = "github:0xtter/ServerDockerStack";
+
+# your NixOS configuration
+{ inputs, config, ... }: {
+  imports = [ inputs.ServerDockerStack.nixosModules.default ];
+
+  services.serverDockerStack = {
+    enable = true;
+    # Runtime path of your .env, keep it out of the Nix store (sops-nix, agenix...)
+    environmentFile = config.sops.secrets.ServerDockerStackEnv.path;
+    # user = "ServerDockerStack";       # default
+    # serviceName = "serverdockerstack"; # default
+  };
+}
+```
+
+Then `nixos-rebuild switch`. Static configs are served from the Nix store (read-only, root-owned), so no manual `chown` is needed.
+
 ## ⚙️ Service Unit File
 
 After a machine reboot, docker can restart the stack in the wrong order, in order to fix this issue, you can manually create a service to manage the stacks:
